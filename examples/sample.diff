@@ -1,0 +1,15 @@
+diff --git a/src/user.service.ts b/src/user.service.ts
+index 1111111..2222222 100644
+--- a/src/user.service.ts
++++ b/src/user.service.ts
+@@ -1,8 +1,13 @@
+ export async function getUser(db: any, userId: string) {
+-  return db.users.findOne({ id: userId });
++  const user = await db.users.findOne({ id: userId });
++  return user.profile.email.toLowerCase();
+ }
++
++export async function deleteUser(db: any, userId: string) {
++  await db.users.deleteOne({ id: userId });
++  return { success: true };
++}
